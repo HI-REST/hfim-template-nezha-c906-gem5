@@ -14,11 +14,14 @@ campaign repository of your own. Nothing here is a dependency: the fork is
 yours to version, and the simulator and the tool are pinned by name and
 version in `hfim.yaml`, not vendored.
 
-## Ten minutes from clone to first campaign
+## From clone to first campaign
 
 Install the tool, the simulator and the SDK first:
 [Install](https://github.com/HI-REST/hfim-docs#install) covers all three,
 and names the version to use. `hfim doctor` says what is still missing.
+`hfim setup` installs what `hfim.yaml` pins. The simulator is the long
+step, once per machine: its image compiles gem5 twice, once per memory
+system, which takes a couple of hours on a laptop.
 
 Then, from this directory:
 
@@ -39,7 +42,7 @@ flips land in the integer registers, and
 Before anything is built, the start line says what gem5 will build and
 who chose it:
 
-    machine: cpu MinorCPU at 1GHz, L1I 32kB 2-way, L1D 32kB 4-way, no L2, 64 B lines, 1GB memory (board.yaml)
+    machine: cpu MinorCPU at 1GHz, L1I 32kB 2-way, L1D 32kB 4-way, no L2, 64 B lines, 256MB memory (board.yaml)
 
 ## What the board sets on gem5
 
@@ -53,7 +56,7 @@ QEMU builds in the QEMU template. gem5 reads from it:
 | `cache.line_size` | the line size | 64 B |
 | `cache.l1i`, `cache.l1d` | each L1's size and associativity | 32 kB 2-way, 32 kB 4-way |
 | `cache.l2` | whether there is an L2, and its size | none: the L1s sit on the memory bus |
-| `memory.size` | the memory gem5 is given | `1GB`, the Nezha's DDR3 |
+| `memory.size` | the memory gem5 is given | `256MB`, as the QEMU twin |
 
 A campaign that states `cpu_model`, `cpu_clock`, `cache_config` or
 `memory_size` wins over the board, and the start line says so. The rest
@@ -155,4 +158,4 @@ campaigns/pingpong/ruby_mshr.yaml`, with `lab` a server you have set up.
 ## Other templates
 
 `hfim-template-nezha-c906-qemu` for the same C906 on QEMU, and
-`hfim-template-polarfire-zephyr` for the PolarFire U54 with Zephyr.
+`hfim-template-polarfire-zephyr-qemu` for the PolarFire U54 with Zephyr.

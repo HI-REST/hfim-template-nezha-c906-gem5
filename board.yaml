@@ -86,10 +86,12 @@ tlb:
 
 memory:
   type: "DDR3_1600_8x8"    # The DDR3 model gem5's classic memory system uses
-  size: "1GB"              # The Nezha board's 1 GB of DDR3. gem5 runs the
-                           # benchmark in syscall emulation, which maps only
-                           # the pages the program touches; the size bounds
-                           # them, and the Golden's checkpoint holds it whole.
+  size: "256MB"            # What gem5 is given, as the QEMU twin gives
+                           # QEMU 256M, so the two templates compare. The
+                           # Nezha board carries more DDR3; syscall emulation
+                           # maps only the pages the program touches, and a
+                           # Golden's checkpoint saves the memory whole, so
+                           # a larger size buys nothing and costs time.
   channels: 1
   ranks_per_channel: 1
   address_range:

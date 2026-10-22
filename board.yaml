@@ -1,0 +1,117 @@
+# FIM Board Specification: XuanTie C906, as gem5 models it
+#
+# T-Head XuanTie C906 - RISC-V 64-bit, single-issue in-order
+# Source: OpenC906 User Manual (Jun 2022), Pine64 Ox64 SoC spec,
+#         riscvschool.com C906 spec sheet
+#
+# ISA: RV64IMAFDC(V) -- RV64GCV
+# Pipeline: 5-stage, single-issue, sequential execution
+# Configurable cache: up to 64KB I-cache, up to 64KB D-cache
+# OpenC906 default config: 32KB I + 32KB D (used here)
+#
+# The same chip as hfim-template-nezha-c906-qemu's board, for gem5. What
+# gem5 builds comes from here: cpu.model, cpu.clock, memory.size, and in
+# cache: the line size, each L1's size and associativity, and that there
+# is no L2. A campaign that states cpu_model, cpu_clock, memory_size or
+# cache_config wins over this file, and `hfim run` names who chose each
+# part on its start line. Everything else below describes the chip for a
+# reader; gem5 uses its own latencies and MSHR counts. There is no
+# emulation: section, which is QEMU's.
+
+board:
+  name: "XuanTie C906 (Nezha D1)"
+  vendor: "T-Head Semiconductor (Alibaba)"
+  soc: "C906"
+  architecture: "riscv64"
+  notes: "Single-core in-order RISC-V with 128-bit vector unit. Configurable cache 16-64KB."
+
+cpu:
+  model: "MinorCPU"       # Closest gem5 model for 5-stage in-order pipeline
+  cores: 1
+  clock: "1GHz"           # The C906 of the Allwinner D1 on the Nezha runs at 1 GHz
+  voltage: "1.0V"
+
+  pipeline:
+    fetch_width: 1         # Single-issue
+    decode_width: 1
+    dispatch_width: 1
+    issue_width: 1
+    commit_width: 1
+    rob_entries: 0         # In-order: no ROB
+    iq_entries: 4
+    lq_entries: 4
+    sq_entries: 4
+    num_phys_int_regs: 32
+    num_phys_float_regs: 32
+    branch_predictor: "BiMode"  # BHT(8K) + BTB + RAS
+
+cache:
+  line_size: 64            # 64 bytes per cache line (confirmed in manual)
+
+  l1i:                     # VIPT, 2-way set-associative
+    size: "32kB"           # OpenC906 default (configurable up to 64KB)
+    assoc: 2               # 2-way (confirmed: riscvschool)
+    tag_latency: 1
+    data_latency: 1
+    response_latency: 1
+    mshrs: 2
+    write_buffers: 4
+
+  l1d:                     # 4-way set-associative
+    size: "32kB"           # OpenC906 default (configurable up to 64KB)
+    assoc: 4               # 4-way (confirmed: riscvschool "four-way set associative")
+    tag_latency: 2
+    data_latency: 2
+    response_latency: 2
+    mshrs: 4
+    write_buffers: 8
+
+  l2:
+    enabled: false          # C906 has NO L2 cache: on the classic memory
+                            # system the L1s sit on the memory bus. Ruby's
+                            # MESI Two Level protocol always has an L2 of its
+                            # own, which the start line names.
+
+  l3:
+    enabled: false
+
+tlb:
+  itlb_entries: 10         # I-uTLB: 10-entry fully associative
+  dtlb_entries: 10         # D-uTLB: 10-entry fully associative
+  l2_tlb_entries: 128      # JTLB: up to 512-entry 4-way (OpenC906 default 128)
+  page_sizes:              # Sv39 MMU
+    - "4kB"
+    - "2MB"
+    - "1GB"
+
+memory:
+  type: "DDR3_1600_8x8"    # The DDR3 model gem5's classic memory system uses
+  size: "1GB"              # The Nezha board's 1 GB of DDR3. gem5 runs the
+                           # benchmark in syscall emulation, which maps only
+                           # the pages the program touches; the size bounds
+                           # them, and the Golden's checkpoint holds it whole.
+  channels: 1
+  ranks_per_channel: 1
+  address_range:
+    start: "0x0"
+
+# No memory_map, interrupt controller or UART here: in syscall emulation a
+# benchmark is a Linux process. gem5 loads its ELF, emulates its system
+# calls and has no device to map; what a campaign compares is the
+# benchmark's variables (observable_outputs), not a UART.
+
+injection_targets:
+  register:
+    enabled: true
+    # 32 integer (x0-x31) + 32 float (f0-f31)
+    # Vector regs (v0-v31, 128-bit) not supported in gem5 v23.0 (needs v24+)
+  cache:
+    enabled: true
+    levels: ["l1d", "l1i"]   # No L2
+  memory:
+    enabled: true
+  ruby_subsystem:
+    enabled: true            # with simulator_backend: gem5-ruby
+    targets: ["ruby_mshr", "ruby_tbe", "ruby_directory"]
+  nvm:
+    enabled: true            # nvm_tags, with Ruby and NVMain main memory

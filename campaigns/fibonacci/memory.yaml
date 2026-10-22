@@ -1,0 +1,31 @@
+# A memory campaign: 10 single-bit flips into result[], the 64-number
+# Fibonacci chain.
+#
+# target_variable names the window by its symbol: hfim-core reads the
+# address and size of `result` from the built ELF, so the window stays
+# right when the program or the compiler changes. A section would not do
+# here: a gem5 benchmark is a static Linux program, and its .bss holds
+# glibc's variables too.
+#
+#   hfim run campaigns/fibonacci/memory.yaml
+#
+# The benchmark and what counts as a wrong answer come from the file it
+# includes, fibonacci.yaml beside it.
+
+include: fibonacci.yaml
+
+campaign_name: fibonacci-memory
+
+simulator_backend: gem5
+
+seed: 7
+num_injections: 10
+num_workers: 1
+
+target_types: [memory]
+target_variable: result
+fault_model: single_bit_flip
+
+# A wall-clock cap in seconds for each injection, and for the Golden.
+timeout: 120
+output_dir: results

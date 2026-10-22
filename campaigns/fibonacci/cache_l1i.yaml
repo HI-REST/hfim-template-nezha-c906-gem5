@@ -1,0 +1,26 @@
+# A cache campaign: 10 single-bit flips in the data of the L1I, the
+# 32 kB cache board.yaml gives the C906. gem5 picks the set and way of
+# each flip among the valid lines.
+#
+#   hfim run campaigns/fibonacci/cache_l1i.yaml
+#
+# The cache is gem5's classic one, so the CPU is board.yaml's MinorCPU.
+# The benchmark and what counts as a wrong answer come from the file it
+# includes, fibonacci.yaml beside it.
+
+include: fibonacci.yaml
+
+campaign_name: fibonacci-cache_l1i
+
+simulator_backend: gem5
+
+seed: 7
+num_injections: 10
+num_workers: 1
+
+target_types: [cache_l1i]
+fault_model: single_bit_flip
+
+# A wall-clock cap in seconds for each injection, and for the Golden.
+timeout: 120
+output_dir: results

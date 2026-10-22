@@ -1,0 +1,19 @@
+# What every campaign of fibonacci shares: which benchmark, and what
+# "correct" means for it. Each campaign beside it includes this file; a
+# campaign says how to inject, this says what to watch.
+#
+# It is not a campaign of its own (it names no fault), so it is included,
+# not run. A key a campaign states itself wins over the same key here.
+#
+# The program and these outputs are the ones hfim-template-nezha-c906-qemu
+# runs, so a campaign here and its twin there compare.
+
+benchmark: fibonacci
+
+observable_outputs:
+  comparison: exact
+  variables:
+    # Type and size come from the ELF. Declare `type:` only when the
+    # toolchain gets it wrong, or for a pointer whose target is the
+    # thing to compare.
+    - name: result

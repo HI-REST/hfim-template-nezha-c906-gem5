@@ -1,0 +1,25 @@
+# What every campaign of pingpong shares: which benchmark, what "correct"
+# means for it, and the two harts it needs.
+#
+# It is not a campaign of its own (it names no fault), so it is included,
+# not run. A key a campaign states itself wins over the same key here.
+
+benchmark: pingpong
+
+# Two harts, one per CPU: the second starts when the benchmark calls
+# clone(), which gem5 answers only with a halted CPU to give. With one,
+# the benchmark stops at once with exit code 2. More than one core runs
+# on Ruby only (simulator_backend: gem5-ruby).
+num_cores: 2
+
+# The variable whose line the ruby_* injectors flip: the one both harts
+# hammer. hfim-core reads its address from the ELF.
+ruby_target_symbol: pingpong_var
+
+observable_outputs:
+  comparison: exact
+  variables:
+    # Both uint64; their values have a closed form, written in
+    # benchmarks/pingpong/main.c, so a Golden can be checked by hand.
+    - name: checksum
+    - name: pingpong_var

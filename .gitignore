@@ -1,0 +1,21 @@
+# The small tier of a campaign is committed (injections.csv, faultlist.json,
+# metadata.json, provenance.json, report.tsv, classification.json); the
+# per-injection tree goes to the results store. See `hfim results push`.
+results/*/injection_*/
+results/*/m5out/
+results/*/checkpoints/
+golden/*/checkpoints/
+build/
+*.elf
+__pycache__/
+.build_hash_*
+
+# runtime output, not part of the template
+logs/
+benchmarks/*/build/
+
+# what hfim keeps for this machine alone; never committed
+.hfim/local/
+.hfim/hash-cache.json
+# an entry of a batch while it runs; left behind only if hfim is killed
+.hfim-batch-*.yaml

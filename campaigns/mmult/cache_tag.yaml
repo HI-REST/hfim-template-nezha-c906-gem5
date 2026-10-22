@@ -1,0 +1,27 @@
+# A cache tag campaign: 10 single-bit flips in the tag of a valid L1D
+# line. The line then answers for another address: a later access to its
+# own misses and reads memory, one to the other address hits on the wrong
+# data. A dirty line whose tag changed is written back to the wrong place.
+#
+#   hfim run campaigns/mmult/cache_tag.yaml
+#
+# The cache is gem5's classic one, so the CPU is board.yaml's MinorCPU.
+# The benchmark and what counts as a wrong answer come from the file it
+# includes, mmult.yaml beside it.
+
+include: mmult.yaml
+
+campaign_name: mmult-cache_tag
+
+simulator_backend: gem5
+
+seed: 7
+num_injections: 10
+num_workers: 1
+
+target_types: [cache_tag]
+fault_model: single_bit_flip
+
+# A wall-clock cap in seconds for each injection, and for the Golden.
+timeout: 120
+output_dir: results

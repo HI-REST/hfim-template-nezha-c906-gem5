@@ -1,0 +1,28 @@
+# What this template is, and what it needs to run.
+# `hfim doctor` reads this and tells you what is missing.
+
+template: hfim-template-nezha-c906-gem5
+version: 1.0.0
+description: >-
+  Allwinner Nezha C906, RISC-V RV64, on gem5: MinorCPU with the C906's L1
+  caches and no L2, on the classic memory system, and on Ruby (MESI Two
+  Level) with two harts and NVMain main memory for coherence and
+  non-volatile memory faults.
+
+# Pinned so a campaign forked from this template reproduces years later.
+core: ">=1.15,<2"
+simulator: hfim-sim-gem5@23.0.3
+sdk: "hfim-sdk>=1.5,<2"  # what compiles a benchmark: the build script and
+                         # the fim_init/fim_exit contract it links against,
+                         # with the gem5 shim that also defines fim_breakpoint
+
+board: board.yaml
+
+# No startup: gem5 runs each benchmark as a static Linux program in
+# syscall emulation, which glibc starts, so there is no boot layer to
+# ship. hfim-sdk builds it for the gem5-se target with the compiler the
+# hfim-sim-gem5 image carries (riscv64-linux-gnu-gcc).
+
+# Where the bulk of a campaign goes. The small tier stays in git; see
+# .gitignore. Uncomment and point at your own store.
+# results_store: ssh://user@host/srv/fim/results-archive

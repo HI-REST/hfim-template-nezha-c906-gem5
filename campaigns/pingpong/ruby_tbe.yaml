@@ -1,0 +1,31 @@
+# A coherence campaign: 10 single-bit flips in pingpong_var's line in the
+# transaction buffer (TBE) of the cache controller that holds it, or in its
+# cache entry when no transaction is open. Every turn opens transactions
+# on that line, as it moves from one L1 to the other.
+#
+#   hfim run campaigns/pingpong/ruby_tbe.yaml
+#
+# On Ruby (MESI Two Level) with two harts; each CPU is board.yaml's
+# MinorCPU with its L1s, under the L2 the protocol needs. The benchmark,
+# the two harts, the target variable and what counts as a wrong answer
+# come from the file it includes, pingpong.yaml beside it.
+
+include: pingpong.yaml
+
+campaign_name: pingpong-ruby_tbe
+
+simulator_backend: gem5-ruby
+
+seed: 7
+num_injections: 10
+num_workers: 1
+
+target_types: [ruby_tbe]
+fault_model: single_bit_flip
+
+# A wall-clock cap in seconds for each injection, and for the Golden. Ruby
+# simulates every coherence message, and a flip that breaks the turn
+# protocol leaves a hart waiting: that is a timeout, and it costs this
+# much.
+timeout: 300
+output_dir: results

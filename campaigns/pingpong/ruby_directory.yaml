@@ -1,0 +1,31 @@
+# A coherence campaign: 10 single-bit flips in pingpong_var's line at the
+# directory, which stands for main memory. While a cache holds the line
+# dirty its writeback covers the flip (masked); once the line goes back
+# clean and is read again from memory, the flip is read with it.
+#
+#   hfim run campaigns/pingpong/ruby_directory.yaml
+#
+# On Ruby (MESI Two Level) with two harts; each CPU is board.yaml's
+# MinorCPU with its L1s, under the L2 the protocol needs. The benchmark,
+# the two harts, the target variable and what counts as a wrong answer
+# come from the file it includes, pingpong.yaml beside it.
+
+include: pingpong.yaml
+
+campaign_name: pingpong-ruby_directory
+
+simulator_backend: gem5-ruby
+
+seed: 7
+num_injections: 10
+num_workers: 1
+
+target_types: [ruby_directory]
+fault_model: single_bit_flip
+
+# A wall-clock cap in seconds for each injection, and for the Golden. Ruby
+# simulates every coherence message, and a flip that breaks the turn
+# protocol leaves a hart waiting: that is a timeout, and it costs this
+# much.
+timeout: 300
+output_dir: results

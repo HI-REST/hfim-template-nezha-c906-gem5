@@ -1,0 +1,33 @@
+# A memory campaign: 10 single-bit flips into A[], the left operand of the
+# product. Row i of A is read once for every cell of row i of the result,
+# so a flip lands in the output when it comes before its row is done and
+# is masked after: one campaign shows both.
+#
+# target_variable names the window by its symbol: hfim-core reads the
+# address and size of `A` from the built ELF, so the window stays
+# right when the program or the compiler changes. A section would not do
+# here: a gem5 benchmark is a static Linux program, and its .bss holds
+# glibc's variables too.
+#
+#   hfim run campaigns/mmult/memory.yaml
+#
+# The benchmark and what counts as a wrong answer come from the file it
+# includes, mmult.yaml beside it.
+
+include: mmult.yaml
+
+campaign_name: mmult-memory
+
+simulator_backend: gem5
+
+seed: 7
+num_injections: 10
+num_workers: 1
+
+target_types: [memory]
+target_variable: A
+fault_model: single_bit_flip
+
+# A wall-clock cap in seconds for each injection, and for the Golden.
+timeout: 120
+output_dir: results

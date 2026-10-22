@@ -1,0 +1,30 @@
+# 10 single-bit flips in the integer registers of a 16x16 integer matrix
+# product. The inner loop keeps its accumulator and indices in registers:
+# a flip in the accumulator corrupts one cell of the result, a flip in an
+# index reads the wrong operands or writes the wrong cell.
+#
+#   hfim run campaigns/mmult/register.yaml
+#
+# On gem5's classic memory system, with the CPU and caches board.yaml
+# states. The benchmark and what counts as a wrong answer come from the
+# file it includes, mmult.yaml beside it.
+
+include: mmult.yaml
+
+campaign_name: mmult-register
+
+simulator_backend: gem5
+
+seed: 7
+num_injections: 10
+num_workers: 1
+
+target_types: [register]
+target_registers: [x10, x11, x12, x13, x14, x15]
+fault_model: single_bit_flip
+
+# A wall-clock cap in seconds for each injection, and for the Golden. gem5
+# draws its injection instants from the instructions it counts itself, so
+# there is no injection_mode to set.
+timeout: 120
+output_dir: results

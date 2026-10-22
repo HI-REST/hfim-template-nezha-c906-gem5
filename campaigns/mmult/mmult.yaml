@@ -1,0 +1,14 @@
+# What every campaign of mmult shares: which benchmark, and what
+# "correct" means for it. Each campaign beside it includes this file; a
+# campaign says how to inject, this says what to watch.
+#
+# It is not a campaign of its own (it names no fault), so it is included,
+# not run. A key a campaign states itself wins over the same key here.
+
+benchmark: mmult
+
+observable_outputs:
+  comparison: exact
+  variables:
+    # The 16x16 product, int[256]; type and size come from the ELF.
+    - name: result

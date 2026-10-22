@@ -1,0 +1,34 @@
+# A non-volatile memory campaign: 10 faults in the tag store NVMain keeps
+# for main memory, on Ruby with NVMain as main memory (nvmain.yaml, at the
+# top of campaigns/). Each one marks the line of the next dirty writeback
+# clean, so NVMain drops that writeback and main memory keeps the old
+# value. pingpong's sweep writes more than the caches hold and reads it
+# back, so a dropped writeback is read back stale.
+#
+#   hfim run campaigns/pingpong/nvm_tags.yaml
+#
+# Each CPU is board.yaml's MinorCPU with its L1s, under the L2 the protocol
+# needs. The benchmark, the two harts and what counts as a wrong answer
+# come from pingpong.yaml beside it.
+
+include: [pingpong.yaml, ../nvmain.yaml]
+
+campaign_name: pingpong-nvm_tags
+
+simulator_backend: gem5-ruby
+
+seed: 7
+num_injections: 10
+num_workers: 1
+
+target_types: [nvm_tags]
+fault_model: single_bit_flip
+# The injector reads the low bit of fault_mask as its mode: 0 drops the
+# next dirty writeback (an error the program can read), 1 only toggles a
+# line's state in the tag store's statistics. 0 itself means 1, so 2.
+fault_mask: 2
+
+# A wall-clock cap in seconds for each injection, and for the Golden.
+# NVMain models every main memory access cycle by cycle, on top of Ruby.
+timeout: 600
+output_dir: results

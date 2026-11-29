@@ -1,3 +1,6 @@
+/* SPDX-FileCopyrightText: 2026 HI-REST and the HFIM contributors */
+/* SPDX-License-Identifier: MIT */
+
 /*
  * pingpong - two harts hand one shared variable back and forth, for Ruby.
  *

@@ -1,6 +1,6 @@
 # NVMain as main memory: a phase-change memory, the device in
 # nvmain/PCM_ISSCC_2012_4GB.config at the root of this repository, in place
-# of gem5's DDR3. hfim-core mounts that file into the gem5 container.
+# of gem5's DDR3. hfim mounts that file into the gem5 container.
 #
 # On Ruby (simulator_backend: gem5-ruby) the directory reads and writes it,
 # and NVMain keeps the tag store an nvm_tags campaign corrupts; nvm_tags

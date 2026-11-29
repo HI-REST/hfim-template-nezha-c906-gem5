@@ -9,23 +9,28 @@ two harts, and a non-volatile main memory.
 It pairs with `hfim-template-nezha-c906-qemu`: the same chip and the same
 fibonacci program, so a campaign here and its twin there compare.
 
-**Fork this repository** (or use it as a GitHub template) to begin a
-campaign repository of your own. Nothing here is a dependency: the fork is
-yours to version, and the simulator and the tool are pinned by name and
-version in `hfim.yaml`, not vendored.
+Start a campaign repository of your own from it with `hfim init`, which
+copies this template into a new git repository. The copy is yours to
+version; the tool, the simulator and the SDK are pinned by name and version
+in `hfim.yaml`, not vendored, and `hfim template update` brings in this
+template's later fixes.
 
-## From clone to first campaign
+## From install to first campaign
 
-Install the tool, the simulator and the SDK first:
-[Install](https://github.com/HI-REST/hfim-docs#install) covers all three,
-and names the version to use. `hfim doctor` says what is still missing.
-`hfim setup` installs what `hfim.yaml` pins. The simulator is the long
-step, once per machine: its image compiles gem5 twice, once per memory
-system, which takes a couple of hours on a laptop.
+Install hfim first: the [manual](https://hi-rest.github.io/hfim/manual/README.html)
+names the version to use, and the
+[gem5 backend](https://hi-rest.github.io/hfim/backends/gem5.html) page
+covers what this simulator adds. Then:
 
-Then, from this directory:
-
+    hfim init nezha-c906-gem5 my-campaigns
+    cd my-campaigns
+    hfim setup
     hfim run campaigns/fibonacci/register.yaml
+
+`hfim setup` installs what `hfim.yaml` pins, `hfim-sim-gem5` and
+`hfim-sdk`, into `~/.hfim`, and `hfim doctor` says what is still missing.
+The simulator is the long step, once per machine: its image compiles gem5
+twice, once per memory system, which takes a couple of hours on a laptop.
 
 `hfim run` builds the benchmark first. On gem5 a benchmark is a static
 Linux program that gem5 runs in syscall emulation, so there is no boot
@@ -69,7 +74,7 @@ and the start line names Ruby's L2.
 | Path | What it is |
 |---|---|
 | `hfim.yaml` | what this template is and what it pins: core range, simulator, SDK, board |
-| `board.yaml` | the C906 board description core reads |
+| `board.yaml` | the C906 board description hfim reads |
 | `benchmarks/fibonacci/` | a 64-number Fibonacci chain: `main.c`, and nothing else |
 | `benchmarks/mmult/` | a 16x16 integer matrix product |
 | `benchmarks/pingpong/` | two harts handing one variable back and forth, then a sweep through main memory, for Ruby |
@@ -109,7 +114,7 @@ caps each injection and the golden run. None states an `injection_mode`:
 gem5 counts the instructions it commits and fires at the drawn count.
 
 A memory campaign names its window by a symbol (`target_variable:
-result`), never by an address: hfim-core reads the address and size from
+result`), never by an address: hfim reads the address and size from
 the built ELF. A section would not do on gem5, where `.bss` holds glibc's
 variables as well as the benchmark's.
 
@@ -140,7 +145,7 @@ campaigns beside it include it.
 
 ## Results
 
-The small tier of a campaign is committed with your fork: `injections.csv`,
+The small tier of a campaign is committed with your campaign repository: `injections.csv`,
 the faultlist, metadata, provenance, the report. That is what makes a run
 readable and comparable months later.
 

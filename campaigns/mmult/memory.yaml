@@ -3,7 +3,7 @@
 # so a flip lands in the output when it comes before its row is done and
 # is masked after: one campaign shows both.
 #
-# target_variable names the window by its symbol: hfim-core reads the
+# target_variable names the window by its symbol: hfim reads the
 # address and size of `A` from the built ELF, so the window stays
 # right when the program or the compiler changes. A section would not do
 # here: a gem5 benchmark is a static Linux program, and its .bss holds

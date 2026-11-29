@@ -1,7 +1,7 @@
 # A memory campaign: 10 single-bit flips into result[], the 64-number
 # Fibonacci chain.
 #
-# target_variable names the window by its symbol: hfim-core reads the
+# target_variable names the window by its symbol: hfim reads the
 # address and size of `result` from the built ELF, so the window stays
 # right when the program or the compiler changes. A section would not do
 # here: a gem5 benchmark is a static Linux program, and its .bss holds

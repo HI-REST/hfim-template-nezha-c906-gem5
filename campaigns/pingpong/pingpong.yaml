@@ -13,7 +13,7 @@ benchmark: pingpong
 num_cores: 2
 
 # The variable whose line the ruby_* injectors flip: the one both harts
-# hammer. hfim-core reads its address from the ELF.
+# hammer. hfim reads its address from the ELF.
 ruby_target_symbol: pingpong_var
 
 observable_outputs:

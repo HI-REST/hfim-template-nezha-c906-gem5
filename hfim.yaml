@@ -2,7 +2,7 @@
 # `hfim doctor` reads this and tells you what is missing.
 
 template: hfim-template-nezha-c906-gem5
-version: 1.0.0
+version: 1.1.0
 description: >-
   Allwinner Nezha C906, RISC-V RV64, on gem5: MinorCPU with the C906's L1
   caches and no L2, on the classic memory system, and on Ruby (MESI Two
@@ -11,7 +11,7 @@ description: >-
 
 # Pinned so a campaign forked from this template reproduces years later.
 core: ">=1.15,<2"
-simulator: hfim-sim-gem5@23.0.3
+simulator: hfim-sim-gem5@23.1.0
 sdk: "hfim-sdk>=1.5,<2"  # what compiles a benchmark: the build script and
                          # the fim_init/fim_exit contract it links against,
                          # with the gem5 shim that also defines fim_breakpoint

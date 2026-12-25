@@ -29,8 +29,10 @@ covers what this simulator adds. Then:
 
 `hfim setup` installs what `hfim.yaml` pins, `hfim-sim-gem5` and
 `hfim-sdk`, into `~/.hfim`, and `hfim doctor` says what is still missing.
-The simulator is the long step, once per machine: its image compiles gem5
-twice, once per memory system, which takes a couple of hours on a laptop.
+The simulator is the long step, once per machine: `hfim setup` downloads
+its image, which takes minutes. Only `hfim setup --from-source`, or a
+download that fails, compiles gem5 here, twice (once per memory system),
+which can take a couple of hours on a laptop.
 
 `hfim run` builds the benchmark first. On gem5 a benchmark is a static
 Linux program that gem5 runs in syscall emulation, so there is no boot

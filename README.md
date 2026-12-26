@@ -166,3 +166,7 @@ campaigns/pingpong/ruby_mshr.yaml`, with `lab` a server you have set up.
 
 `hfim-template-nezha-c906-qemu` for the same C906 on QEMU, and
 `hfim-template-polarfire-zephyr-qemu` for the PolarFire U54 with Zephyr.
+
+## Changelog
+
+1.3.0 pins hfim-sim-gem5 23.9.0 so the memory campaigns can run. Use hfim 1.26.0 or later. For standalone `hfim build` to use the pinned compiler, use hfim 1.27.0.
